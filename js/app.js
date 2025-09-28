@@ -1,4 +1,4 @@
-const API = "https://db-practica04.onrender.com"; 
+const API = "https://restaurante-backend-31x7.onrender.com";
 let userId = null;
 
 function toggleForm() {
@@ -7,26 +7,26 @@ function toggleForm() {
 }
 
 async function register() {
-  const name = document.getElementById("regName").value;
+  const nombre = document.getElementById("regName").value;
   const email = document.getElementById("regEmail").value;
   const password = document.getElementById("regPass").value;
 
-  const res = await fetch(`${API}/users/register`, {
+  const res = await fetch(`${API}/clientes/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, email, password })
+    body: JSON.stringify({ nombre, email, password })
   });
 
   if (res.ok) {
     Swal.fire({
-      text: "Usuario registrado con éxito!",
+      text: "Usuario registrado con éxito 🎉",
       icon: "success"
     });
-    toggleForm(); 
+    toggleForm();
   } else {
     const error = await res.json();
     Swal.fire({
-      text: error.message || "Oops... Algo ha salido mal, intenta de nuevo.",
+      text: error.error || "Oops... Algo ha salido mal, intenta de nuevo.",
       icon: "error"
     });
   }
@@ -36,7 +36,7 @@ async function login() {
   const email = document.getElementById("logEmail").value;
   const password = document.getElementById("logPass").value;
 
-  const res = await fetch(`${API}/users/login`, {
+  const res = await fetch(`${API}/clientes/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password })
@@ -45,15 +45,19 @@ async function login() {
   const data = await res.json();
 
   if (res.ok) {
-  userId = data.user.id;
-  localStorage.setItem("userId", userId); // << guardar
-  Swal.fire({
-    text: "Bienvenido " + data.user.name + " 🎉",
-    icon: "success"
-  }).then(() => {
-    window.location.href = "dashboard.html"; // redirigir
-  });
-} else {
+    // Guardar datos de sesión
+    userId = data.user.id;
+    localStorage.setItem("userId", userId);
+    localStorage.setItem("userName", data.user.nombre);
+    localStorage.setItem("token", data.token);
+
+    Swal.fire({
+      text: "Bienvenido " + data.user.nombre + " 🎉",
+      icon: "success"
+    }).then(() => {
+      window.location.href = "dashboard.html"; // redirige a página interna
+    });
+  } else {
     Swal.fire({
       text: data.error || "Credenciales inválidas",
       icon: "error"

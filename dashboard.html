@@ -1,42 +1,46 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tareas | Task Manager</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <title>Dashboard Restaurante</title>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+ <script src="js/dashboard.js" defer></script>
+
+  <style>
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    .status.pending { color: orange; }
+    .status.preparing { color: blue; }
+    .status.delivered { color: green; }
+    .btn-icon { cursor: pointer; }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <h2>Mis Tareas</h2>
+  <h1>🍴 Bienvenido, <span id="userName"></span></h1>
 
-    <!-- Formulario para crear tareas -->
-    <div class="card">
-      <input id="taskTitle" type="text" placeholder="Título">
-      <textarea id="taskDesc" placeholder="Descripción"></textarea>
-      <button class="primary-btn"onclick="createTask()">Crear tarea</button>
-    </div>
+<div class="form-container">
+  <input type="text" id="platoNombre" placeholder="Nombre del plato">
+  <input type="text" id="platoNotas" placeholder="Notas opcionales">
+  <button onclick="createOrder()">Crear Orden</button>
+</div>
 
-    <h3>Listado</h3>
-<table class="task-table">
-  <thead>
-    <tr>
-      <th>#</th>
-      <th>Título</th>
-      <th>Descripción</th>
-      <th>Estado</th>
-      <th>Acciones</th>
-    </tr>
-  </thead>
-  <tbody id="taskList">
-    <!-- Aquí van las filas dinámicas -->
-  </tbody>
-</table>
 
-  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Plato</th>
+        <th>Notas</th>
+        <th>Estado</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+    <tbody id="orderList"></tbody>
+  </table>
 
-  <script src="js/dashboard.js"></script>
+  <script>
+    // Mostrar nombre guardado en localStorage
+    document.getElementById("userName").textContent = localStorage.getItem("userName") || "";
+  </script>
 </body>
 </html>
-

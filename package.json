@@ -8,8 +8,9 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
   "dependencies": {
     "sweetalert2": "^11.23.0"
-  }
+  },
+  "devDependencies": {},
+  "description": ""
 }
